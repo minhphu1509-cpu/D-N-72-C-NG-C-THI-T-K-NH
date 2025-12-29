@@ -1,0 +1,104 @@
+
+:root {
+  --primary: #BB86FC;
+  --primary-variant: #3700B3;
+  --secondary: #03DAC6;
+  --background: #121212;
+  --surface: #1E1E1E;
+  --error: #CF6679;
+  --on-primary: #000000;
+  --on-secondary: #000000;
+  --on-background: #E0E0E0;
+  --on-surface: #E0E0E0;
+}
+
+body {
+  font-family: 'Roboto', sans-serif;
+  background-color: var(--background);
+  color: var(--on-background);
+  margin: 0;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--background); 
+}
+::-webkit-scrollbar-thumb {
+  background: #333; 
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary); 
+}
+
+/* Glassmorphism Classes */
+.glass-panel {
+  background: rgba(30, 30, 30, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.glass-card {
+  background: rgba(40, 40, 40, 0.4);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(187, 134, 252, 0.1);
+  transition: all 0.3s ease;
+}
+
+.glass-card:hover {
+  border-color: rgba(187, 134, 252, 0.4);
+  background: rgba(45, 45, 45, 0.6);
+  transform: translateY(-2px);
+}
+
+/* Animations */
+@keyframes scan {
+  0% { transform: translateY(-100%); opacity: 0; }
+  50% { opacity: 0.5; }
+  100% { transform: translateY(200%); opacity: 0; }
+}
+
+.animate-scan {
+  animation: scan 3s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.98); filter: blur(4px); }
+  to { opacity: 1; transform: scale(1); filter: blur(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s ease-out forwards;
+}
+
+@keyframes neonPulse {
+  0%, 100% { text-shadow: 0 0 7px rgba(187, 134, 252, 0.3), 0 0 10px rgba(187, 134, 252, 0.3); }
+  50% { text-shadow: 0 0 10px rgba(187, 134, 252, 0.6), 0 0 20px rgba(187, 134, 252, 0.4), 0 0 30px rgba(187, 134, 252, 0.2); }
+}
+
+.neon-text {
+  color: var(--primary);
+  animation: neonPulse 2s infinite;
+}
+
+/* Tool Execution Custom Viewer Background */
+.viewer-checkerboard {
+  background-image: linear-gradient(45deg, #181818 25%, transparent 25%), 
+                    linear-gradient(-45deg, #181818 25%, transparent 25%), 
+                    linear-gradient(45deg, transparent 75%, #181818 75%), 
+                    linear-gradient(-45deg, transparent 75%, #181818 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+}
+
+/* Custom Selection */
+::selection {
+  background: rgba(187, 134, 252, 0.3);
+  color: #fff;
+}
